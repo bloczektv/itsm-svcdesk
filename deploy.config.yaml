@@ -1,0 +1,19 @@
+# ai-generated: 50% - the course's example file; Claude Code put in my Lab 3 SLO and a plan, I chose the burn rates and steps
+# deploy.config.yaml - the plan and the thresholds of my release (RELEASE-SPEC.md R-07 to R-11). The SLO is my own
+# Lab 3 slo.md (baselines: {lab3: student}); BLAST-RADIUS.md defends the burn rates and the plan.
+lab6_deploy:
+  slo:                                 # equal to my Lab 3 slo.md, to 1e-9 (R-08, R-09)
+    window: 28d
+    availability: {objective: 0.99}
+    latency: {objective: 0.99, threshold_seconds: 0.3}
+  gate:                                # R-09: max_burn_rate >= 1, and max_burn_rate x (1 - objective) <= 0.20
+    availability: {max_burn_rate: 5}   # a step fails when the canary's 5xx share exceeds 5 x (1 - 0.99) = 5 %
+    latency: {max_burn_rate: 10}       # ... or its share slower than 0.3 s exceeds 10 x (1 - 0.99) = 10 %
+    min_requests: 100                  # canary searches a step must have seen before it may pass
+    interval: 5s                       # how often the gate reads Prometheus
+  steps:                               # canary weights in per cent; after the last step passes, promote
+    - {weight: 10, min_duration: 30s}
+    - {weight: 50, min_duration: 15s}
+  timeout: 160s                        # the script's own deadline (the runner kills it at 180 s)
+  shadow: {tool: nginx, min_requests: 300}   # Stretch 1: mirrored searches the shadow must judge before any user reaches the candidate
+  flag: null                           # Stretch 2: not attempted
