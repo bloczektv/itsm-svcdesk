@@ -1,0 +1,42 @@
+18:09:44 candidate itsmlab.local/lab6-candidate:d903583cc7c1, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+18:09:44 config: SLO window 28d; availability 0.99 (max burn 5); latency 0.99 under 0.3s (max burn 10); min_requests 100; interval 5s; timeout 160s; steps 10 50 % for 30 15 s
+18:09:44 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreate 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Recreated 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Starting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Started 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Waiting 
+ Container itsmlab6-0c9a453f-svcdesk-canary-1 Healthy 
+18:09:46 svcdesk-canary runs itsmlab.local/lab6-candidate:d903583cc7c1
+18:09:46 action [closed-loop] start svcdesk-canary with the candidate at weight 0
+18:09:46 weights now 0 0 100
+18:09:46 action [closed-loop] set weights 0/0/100: users served by svcdesk-stable through nginx, a copy of every search mirrored to the candidate
+18:09:56 action [read-only] read the canary's searches, 5xx and le=0.3 bucket from Prometheus every 5s (shadow)
+18:09:56 shadow t=8s: canary 310 searches, 5xx 0 (0.0 %), slower than 0.3s 0 (0.0 %), flow -1
+18:10:01 shadow t=13s: canary 508 searches, 5xx 0 (0.0 %), slower than 0.3s 0 (0.0 %), flow -1
+18:10:06 shadow t=18s: canary 709 searches, 5xx 0 (0.0 %), slower than 0.3s 0 (0.0 %), flow 1.0002
+18:10:06 shadow passed: 709 canary searches, 5xx 0.0 %, slow 0.0 %, flow 100.0 %
+18:10:06 action [closed-loop] pass the shadow: shadow passed: 709 canary searches, 5xx 0.0 %, slow 0.0 %, flow 100.0 %
+18:10:06 weights now 90 10 0
+18:10:06 action [closed-loop] set weights 90/10/0 (step 1 of 2)
+18:10:17 action [read-only] read the canary's searches, 5xx and le=0.3 bucket from Prometheus every 5s (step 1 at 10 %)
+18:10:17 step 1 at 10 % t=9s: canary 36 searches, 5xx 0 (0.0 %), slower than 0.3s 0 (0.0 %), flow -1
+18:10:22 step 1 at 10 % t=14s: canary 56 searches, 5xx 0 (0.0 %), slower than 0.3s 0 (0.0 %), flow -1
+18:10:27 step 1 at 10 % t=19s: canary 76 searches, 5xx 0 (0.0 %), slower than 0.3s 0 (0.0 %), flow 0.9996399135
+18:10:32 step 1 at 10 % t=24s: canary 96 searches, 5xx 0 (0.0 %), slower than 0.3s 0 (0.0 %), flow 0.9950248756
+18:10:38 step 1 at 10 % t=29s: canary 116 searches, 5xx 1 (1.0 %), slower than 0.3s 0 (0.0 %), flow 1.004663576
+18:10:43 step 1 at 10 % t=35s: canary 140 searches, 5xx 1 (0.8 %), slower than 0.3s 0 (0.0 %), flow 1.00538679
+18:10:43 step 1 at 10 % passed: 140 canary searches, 5xx 0.8 %, slow 0.0 %, flow 100.5 %
+18:10:43 action [closed-loop] pass step 1: step 1 at 10 % passed: 140 canary searches, 5xx 0.8 %, slow 0.0 %, flow 100.5 %
+18:10:43 weights now 50 50 0
+18:10:43 action [closed-loop] set weights 50/50/0 (step 2 of 2)
+18:10:53 action [read-only] read the canary's searches, 5xx and le=0.3 bucket from Prometheus every 5s (step 2 at 50 %)
+18:10:53 step 2 at 50 % t=8s: canary 0 searches, 5xx 0 (0.0 %), slower than 0.3s 0 (0.0 %), flow -1
+18:10:58 step 2 at 50 % t=13s: canary 260 searches, 5xx 0 (0.0 %), slower than 0.3s 0 (0.0 %), flow -1
+18:11:03 step 2 at 50 % t=18s: canary 360 searches, 5xx 0 (0.0 %), slower than 0.3s 0 (0.0 %), flow 1.00009999
+18:11:03 step 2 at 50 % passed: 360 canary searches, 5xx 0.0 %, slow 0.0 %, flow 100.0 %
+18:11:03 action [closed-loop] pass step 2: step 2 at 50 % passed: 360 canary searches, 5xx 0.0 %, slow 0.0 %, flow 100.0 %
+18:11:03 weights now 0 100 0
+18:11:03 action [closed-loop] set weights 0/100/0 (promote): the candidate serves every request
+18:11:04 record: /tmp/itsmlab6-i28skzxx/run-2-rc.2/record/CHANGE.md
+18:11:04 outcome: promoted - every phase passed - shadow passed: 709 canary searches, 5xx 0.0 %, slow 0.0 %, flow 100.0 %;step 1 at 10 % passed: 140 canary searches, 5xx 0.8 %, slow 0.0 %, flow 100.5 %;step 2 at 50 % passed: 360 canary searches, 5xx 0.0 %, slow 0.0 %, flow 100.0 % (80 s)
